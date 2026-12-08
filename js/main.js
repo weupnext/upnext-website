@@ -60,7 +60,7 @@
   }
 
   // Forms (brief for brands, join for creators): post to Netlify Forms; if that fails (e.g. local preview), open the visitor's email app instead.
-  doc.querySelectorAll('form[data-netlify]').forEach(function (form) {
+  doc.querySelectorAll('form.form').forEach(function (form) {
     var status = form.querySelector('.form__status');
     var isJoin = form.dataset.kind === 'join';
     function mailFallback(d) {
