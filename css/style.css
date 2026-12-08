@@ -191,6 +191,7 @@ body.menu-open .nav__links, body.menu-open .nav .btn { visibility: hidden; }
 /* Partner logos shown exactly as supplied: no filters, no motion */
 .partners__list li { height: 96px; display: flex; align-items: center; justify-content: center; }
 .partners__list img { max-height: 72px; max-width: 160px; width: auto; height: auto; object-fit: contain; }
+.partners__list img.partners__tall { max-height: 96px; }
 .partners__text { font-size: 24px; font-weight: 700; letter-spacing: .02em; }
 
 /* ---------- Section heads ---------- */
