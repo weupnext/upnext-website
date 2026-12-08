@@ -1,0 +1,9 @@
+{
+  "name": "upnext-website",
+  "private": true,
+  "type": "module",
+  "description": "UPNEXT / AGENCY static site + form email function",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
