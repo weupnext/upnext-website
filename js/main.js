@@ -4,8 +4,8 @@
   var doc = document;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RO = doc.documentElement.lang === 'ro';
-  var T = RO ? { close: 'Închide', menu: 'Meniu', invalid: 'Completează numele, emailul și ce vrei să obții.', name: 'Nume: ', brand: 'Brand: ', opening: 'Se deschide aplicația de email. Mulțumim!', sending: 'Se trimite…', sent: 'Gata, am primit brief-ul. Revenim în curând!' }
-             : { close: 'Close', menu: 'Menu', invalid: 'Please add your name, email and what you want to achieve.', name: 'Name: ', brand: 'Brand: ', opening: 'Opening your email app. Thank you!', sending: 'Sending…', sent: 'Got it. We’ll be in touch soon!' };
+  var T = RO ? { close: 'Închide', menu: 'Meniu', invalid: 'Completează numele, emailul și ce vrei să obții.', name: 'Nume: ', brand: 'Brand: ', opening: 'Se deschide aplicația de email. Mulțumim!', sending: 'Se trimite…', sent: 'Gata, am primit brief-ul. Revenim în curând!', invalidJoin: 'Completează câmpurile cu * și bifează acordul.', sentJoin: 'Gata, am primit aplicația. Ne uităm pe profil și revenim.', joinSubj: 'Aplicație creator — ' }
+             : { close: 'Close', menu: 'Menu', invalid: 'Please add your name, email and what you want to achieve.', name: 'Name: ', brand: 'Brand: ', opening: 'Opening your email app. Thank you!', sending: 'Sending…', sent: 'Got it. We’ll be in touch soon!', invalidJoin: 'Please fill in the fields marked * and tick the consent box.', sentJoin: 'Got it. We’ll look at your profile and get back to you.', joinSubj: 'Creator application — ' };
 
   // Remove the opener from the DOM after it plays
   var intro = doc.querySelector('.intro');
@@ -59,25 +59,28 @@
     reveals.forEach(function (el, i) { el.style.transitionDelay = (reduce ? 0 : 1.2 + i * 0.08) + 's'; io.observe(el); });
   }
 
-  // Brief form: posts to Netlify Forms; if that fails (e.g. local preview), opens the visitor's email app instead.
-  var form = doc.getElementById('brief');
-  var status = form.querySelector('.form__status');
-  function mailFallback(d) {
-    var body = T.name + d.get('name') + '\nEmail: ' + d.get('email') + '\n' + T.brand + (d.get('brand') || '-') + '\n\n' + d.get('message');
-    var subj = 'Brief UPNEXT' + (d.get('subject') ? ' — ' + d.get('subject') : '');
-    window.location.href = 'mailto:office@weupnext.ro?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
-    status.textContent = T.opening;
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!form.checkValidity()) { status.textContent = T.invalid; form.reportValidity(); return; }
-    var d = new FormData(form);
-    var btn = form.querySelector('button[type=submit]');
-    btn.disabled = true; status.textContent = T.sending;
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(d).toString() })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); status.textContent = T.sent; })
-      .catch(function () { mailFallback(d); })
-      .then(function () { btn.disabled = false; });
+  // Forms (brief for brands, join for creators): post to Netlify Forms; if that fails (e.g. local preview), open the visitor's email app instead.
+  doc.querySelectorAll('form[data-netlify]').forEach(function (form) {
+    var status = form.querySelector('.form__status');
+    var isJoin = form.dataset.kind === 'join';
+    function mailFallback(d) {
+      var lines = [];
+      d.forEach(function (v, k) { if (k !== 'form-name' && k !== 'bot-field' && v) lines.push(k + ': ' + v); });
+      var subj = isJoin ? T.joinSubj + (d.get('name') || '') : 'Brief UPNEXT' + (d.get('subject') ? ' — ' + d.get('subject') : '');
+      window.location.href = 'mailto:office@weupnext.ro?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines.join('\n'));
+      status.textContent = T.opening;
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { status.textContent = isJoin ? T.invalidJoin : T.invalid; form.reportValidity(); return; }
+      var d = new FormData(form);
+      var btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; status.textContent = T.sending;
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(d).toString() })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); status.textContent = isJoin ? T.sentJoin : T.sent; })
+        .catch(function () { mailFallback(d); })
+        .then(function () { btn.disabled = false; });
+    });
   });
 
   // Hero panels: load and play only the panels visible at the current screen shape
@@ -116,13 +119,13 @@
       var f = tab.dataset.reelFilter;
       reelTabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
       doc.querySelectorAll('.reel').forEach(function (r) { r.hidden = !(f === 'all' || r.dataset.kind === f); });
-      doc.getElementById('reels').scrollTo({ left: 0 });
+      var rl = doc.getElementById('reels'); if (rl) rl.scrollTo({ left: 0 });
     });
   });
 
   // Scroller arrows
   var reelList = doc.getElementById('reels');
-  doc.querySelectorAll('.reels-nav').forEach(function (b) {
+  if (reelList) doc.querySelectorAll('.reels-nav').forEach(function (b) {
     b.addEventListener('click', function () {
       var dir = b.classList.contains('reels-nav--next') ? 1 : -1;
       reelList.scrollBy({ left: dir * reelList.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' });
@@ -130,7 +133,9 @@
   });
 
   // Full player with sound
-  var player = doc.getElementById('player'), pv = player.querySelector('video'), cap = player.querySelector('.player__caption'), cur = 0, lastFocus = null;
+  var player = doc.getElementById('player');
+  if (player) {
+  var pv = player.querySelector('video'), cap = player.querySelector('.player__caption'), cur = 0, lastFocus = null;
   function visibleReels() { return [].slice.call(doc.querySelectorAll('.reel:not([hidden]) .reel__btn')); }
   function openAt(i) {
     var list = visibleReels(); if (!list.length) return;
@@ -155,6 +160,7 @@
     if (e.key === 'ArrowRight') openAt(cur + 1);
     if (e.key === 'ArrowLeft') openAt(cur - 1);
   });
+  }
 
   var y = doc.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

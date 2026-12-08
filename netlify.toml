@@ -2,6 +2,28 @@
 [build]
   publish = "."
 
+# Clean URLs (explicit, because /en is both a page and a folder)
+[[redirects]]
+  from = "/en"
+  to = "/en.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/en/"
+  to = "/en"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/en/join"
+  to = "/en/join.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/join"
+  to = "/join.html"
+  status = 200
+  force = true
+
 # Old file-style URLs → clean URLs
 [[redirects]]
   from = "/en.html"

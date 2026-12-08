@@ -344,6 +344,27 @@ body.menu-open .nav__links, body.menu-open .nav .btn { visibility: hidden; }
 }
 
 /* Static version for reduced motion (brandbook: always provide a static version) */
+
+/* JOIN UPNEXT page (creators) */
+.jhero { position: relative; overflow: hidden; min-height: 78svh; display: flex; align-items: center; background: var(--black); }
+.jhero__bg { position: absolute; inset: 0; overflow: hidden; opacity: .7; }
+.jhero__inner { position: relative; z-index: 2; width: 100%; padding-top: 150px; padding-bottom: 90px; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.jhero .hero__title { align-items: flex-start; font-size: clamp(56px, 11vw, 168px); }
+.jhero .hero__ctas { justify-content: flex-start; }
+.perks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+.perks li { display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #0d0d0d; border-left: 3px solid var(--burgundy); }
+.perks strong { font-size: 22px; font-weight: 700; text-transform: uppercase; }
+.perks p { color: var(--muted); font-size: 15px; }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 560px) { .form__row { grid-template-columns: 1fr; } }
+.form select { background: var(--black); border: 0; border-bottom: 1px solid rgba(255,255,255,.5); color: var(--white); padding: 12px 0; font: inherit; font-size: 16px; letter-spacing: 0; text-transform: none; }
+.form select:focus { outline: none; border-bottom-color: var(--white); }
+.form input::placeholder, .form textarea::placeholder { color: rgba(255,255,255,.35); }
+.form .form__check { flex-direction: row; align-items: flex-start; gap: 12px; text-transform: none; letter-spacing: 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.8); }
+.form .form__check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--burgundy); flex: none; padding: 0; }
+.form .form__check a { color: var(--white); }
+.nav__links a[aria-current="page"] { color: var(--white); text-decoration: underline; text-underline-offset: 6px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .intro { display: none; }

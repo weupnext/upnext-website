@@ -14,4 +14,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://weupnext.ro/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://weupnext.ro/"/>
   </url>
+  <url>
+    <loc>https://weupnext.ro/join</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://weupnext.ro/join"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://weupnext.ro/en/join"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://weupnext.ro/join"/>
+  </url>
+  <url>
+    <loc>https://weupnext.ro/en/join</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://weupnext.ro/join"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://weupnext.ro/en/join"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://weupnext.ro/join"/>
+  </url>
 </urlset>
