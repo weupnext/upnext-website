@@ -23,6 +23,16 @@
   status = 200
   force = true
 [[redirects]]
+  from = "/blog"
+  to = "/blog.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/blog/"
+  to = "/blog"
+  status = 301
+  force = true
+[[redirects]]
   from = "/join"
   to = "/join.html"
   status = 200

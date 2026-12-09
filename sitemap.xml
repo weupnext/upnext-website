@@ -28,4 +28,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://weupnext.ro/en/join"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://weupnext.ro/join"/>
   </url>
+  <url>
+    <loc>https://weupnext.ro/blog</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://weupnext.ro/blog/frutti-fresh-club-waves-festival-alexandra</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://weupnext.ro/blog/revigo-waves-festival-jasmine-iulia</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
 </urlset>
