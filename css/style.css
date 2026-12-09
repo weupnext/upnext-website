@@ -462,3 +462,8 @@ body.menu-open .nav__links, body.menu-open .nav .btn { visibility: hidden; }
 .blog__list--3 .bcard a { grid-template-columns: 1fr; }
 .blog__list--3 .bcard__img { aspect-ratio: 4/3; }
 .section-head__aside a { color: var(--sand); }
+/* portrait photos: keep faces in frame */
+.bcard__img img, .phero__img img, .post__fig--pair img, .post__fig--grid img { object-position: 50% 18%; }
+@media (max-width: 560px) {
+  .bcard__img, .blog__list--3 .bcard__img { aspect-ratio: 4/5; }
+}
