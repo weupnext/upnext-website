@@ -25,8 +25,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://weupnext.ro/#org", "name": "UPNEXT / AGENCY", "alternateName": "UPNEXT", "legalName": "MERAKI DIGITAL AGENCY S.R.L.", "taxID": "46481476", "url": "https://weupnext.ro/", "logo": "https://weupnext.ro/assets/logo/upn_ISOTYPE_White_COLOR.png", "email": "office@weupnext.ro", "telephone": "+40738555441", "address": {"@type": "PostalAddress", "streetAddress": "Str. Republicii nr. 30, bl. D10, et. 4, ap. 10", "addressLocality": "Salonta", "addressRegion": "Bihor", "postalCode": "415500", "addressCountry": "RO"}, "areaServed": "RO", "knowsAbout": ["Influencer marketing", "UGC", "Creative marketing", "Marketing strategy"]}, {"@type": "WebSite", "@id": "https://weupnext.ro/#website", "url": "https://weupnext.ro/", "name": "UPNEXT / AGENCY", "publisher": {"@id": "https://weupnext.ro/#org"}, "inLanguage": ["ro", "en"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap"></noscript>
+<link rel="preload" as="image" href="assets/video/upnext-bg-vertical-poster.jpg" media="(max-aspect-ratio: 17/20)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/video/panel-1.jpg" media="(min-aspect-ratio: 17/20)" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css?v=6f72c46c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does UPNEXT do?", "acceptedAnswer": {"@type": "Answer", "text": "We are an influencer marketing, UGC and creative agency based in Salonta, Bihor, Romania. We find the right creators for your brand, make the content, run the campaign and show you the results."}}, {"@type": "Question", "name": "What kind of creators do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly creators who are just starting out, on Instagram and TikTok, who keep their own style. We pick them by audience and style, not just by follower count."}}, {"@type": "Question", "name": "What is UGC content?", "acceptedAnswer": {"@type": "Answer", "text": "UGC (user-generated content) means videos filmed by real people, not by a studio. It looks natural, which is why it works well in ads and on social media. We make it vertical, with a strong hook in the first seconds."}}, {"@type": "Question", "name": "How much does an influencer marketing campaign cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how many creators you want, which formats and how long the campaign runs. Send us a brief with what you want to achieve and we will come back with a proposal."}}, {"@type": "Question", "name": "Which brands have you worked with?", "acceptedAnswer": {"@type": "Answer", "text": "Among others, Izvorul Minunilor, Frutti Fresh, CSM Oradea, Revigo, La Vie, Waves Festival and Vitality Lab. You can see some of the campaigns above, under Work."}}, {"@type": "Question", "name": "How do you measure results?", "acceptedAnswer": {"@type": "Answer", "text": "We agree from day one what success means for you. At the end you get a clear report: what worked, what did not and what we take forward."}}, {"@type": "Question", "name": "I am a creator. How do I join UPNEXT?", "acceptedAnswer": {"@type": "Answer", "text": "Fill in the form on the Join UPNEXT page. We will look at your profile and get in touch if it is a fit."}}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -38,7 +41,7 @@
 <!-- Brand opener (brandbook p.14): symbol appears → content takes over. Play emblem step pending (file missing). -->
 <div class="intro" aria-hidden="true">
   <div class="intro__smear"></div>
-  <img class="intro__mark" src="assets/logo/upn_ISOTYPE_White_COLOR.svg" alt="">
+  <img class="intro__mark" src="assets/logo/upn_ISOTYPE_White_COLOR.svg" alt="" width="121" height="104">
 </div>
 
 <svg width="0" height="0" class="sr-only" aria-hidden="true">
@@ -68,7 +71,7 @@
 <div class="menu grain" id="menu" hidden>
   <div class="menu__bg" aria-hidden="true"><div class="cut cut--1"></div><div class="cut cut--2"></div><div class="cut cut--3"></div></div>
   <div class="menu__inner">
-    <img class="menu__logo" src="assets/logo/upn_PRIMARY_White_COLOR.svg" alt="UPNEXT Agency">
+    <img class="menu__logo" src="assets/logo/upn_PRIMARY_White_COLOR.svg" alt="UPNEXT Agency" width="314" height="70">
     <nav aria-label="Menu">
       <a href="#services">Services</a>
       <a href="#creators">Creators</a>
@@ -122,13 +125,13 @@
     <p class="partners__note">These brands had the guts to trust us.</p>
   </div>
   <ul class="wrap partners__list">
-    <li><img src="assets/partners/izvorul-minunilor-white.png" alt="Izvorul Minunilor"></li>
-    <li><img src="assets/partners/frutti-fresh.png" alt="Frutti Fresh"></li>
-    <li><img class="partners__tall" src="assets/partners/csm-oradea.png" alt="CSM Oradea"></li>
-    <li><img src="assets/partners/revigo.png" alt="Revigo"></li>
-    <li><img src="assets/partners/la-vie.png" alt="La Vie — Grădina de vară"></li>
-    <li><img src="assets/partners/waves-festival.png" alt="Waves Festival"></li>
-    <li><img src="assets/partners/vitality-lab.png" alt="Vitality Lab"></li>
+    <li><img src="assets/partners/izvorul-minunilor-white.png" alt="Izvorul Minunilor" width="480" height="131"></li>
+    <li><img src="assets/partners/frutti-fresh.png" alt="Frutti Fresh" width="203" height="161"></li>
+    <li><img class="partners__tall" src="assets/partners/csm-oradea.png" alt="CSM Oradea" width="589" height="1000"></li>
+    <li><img src="assets/partners/revigo.png" alt="Revigo" width="210" height="46"></li>
+    <li><img src="assets/partners/la-vie.png" alt="La Vie — Grădina de vară" width="271" height="200"></li>
+    <li><img src="assets/partners/waves-festival.png" alt="Waves Festival" width="260" height="183"></li>
+    <li><img src="assets/partners/vitality-lab.png" alt="Vitality Lab" width="426" height="80"></li>
   </ul>
 </section>
 
@@ -295,14 +298,14 @@
     </div>
 
     <ul class="tiles">
-      <li class="tile" data-cat="lifestyle"><figure><div class="tile__img"><img src="assets/creators/jasmine-iulia.jpg" alt="Jasmine Iulia" loading="lazy"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/jasmine-iulia.jpg" alt="" loading="lazy"></span></div><figcaption><span class="tile__n">01</span><strong>Jasmine Iulia</strong><span class="tile__meta">6.7K followers · acting &amp; storytelling</span></figcaption></figure></li>
-      <li class="tile" data-cat="ads"><figure><div class="tile__img"><img src="assets/creators/alecsandra.jpg" alt="Alecsandra" loading="lazy"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/alecsandra.jpg" alt="" loading="lazy"></span></div><figcaption><span class="tile__n">02</span><strong>Alecsandra</strong><span class="tile__meta">2.8K followers · e-commerce ads</span></figcaption></figure></li>
-      <li class="tile" data-cat="lifestyle"><figure><div class="tile__img"><img src="assets/creators/roberta.jpg" alt="Roberta" loading="lazy"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/roberta.jpg" alt="" loading="lazy"></span></div><figcaption><span class="tile__n">03</span><strong>Roberta</strong><span class="tile__meta">2.8K followers · voice &amp; lifestyle</span></figcaption></figure></li>
-      <li class="tile" data-cat="fitness"><figure><div class="tile__img"><img src="assets/creators/alexandra.jpg" alt="Alexandra" loading="lazy"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/alexandra.jpg" alt="" loading="lazy"></span></div><figcaption><span class="tile__n">04</span><strong>Alexandra</strong><span class="tile__meta">1.9K followers · personal trainer</span></figcaption></figure></li>
-      <li class="tile" data-cat="lifestyle"><figure><div class="tile__img"><img src="assets/creators/eva-szakal.jpg" alt="Eva Szakal" loading="lazy"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/eva-szakal.jpg" alt="" loading="lazy"></span></div><figcaption><span class="tile__n">05</span><strong>Eva Szakal</strong><span class="tile__meta">10K followers · comedy &amp; sketches</span></figcaption></figure></li>
-      <li class="tile" data-cat="music"><figure><div class="tile__img"><img src="assets/creators/jurju.jpg" alt="Jurju" loading="lazy"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/jurju.jpg" alt="" loading="lazy"></span></div><figcaption><span class="tile__n">06</span><strong>Jurju</strong><span class="tile__meta">1.8K followers · music, festivals, vinyl</span></figcaption></figure></li>
-      <li class="tile" data-cat="fitness"><figure><div class="tile__img"><img src="assets/creators/paul-boit.jpg" alt="Paul Boiț" loading="lazy"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/paul-boit.jpg" alt="" loading="lazy"></span></div><figcaption><span class="tile__n">07</span><strong>Paul Boiț</strong><span class="tile__meta">1.7K followers · gym POVs &amp; memes</span></figcaption></figure></li>
-      <li class="tile" data-cat="fitness"><figure><div class="tile__img"><img src="assets/creators/adriana-brinzea.jpg" alt="Adriana Brînzea" loading="lazy"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/adriana-brinzea.jpg" alt="" loading="lazy"></span></div><figcaption><span class="tile__n">08</span><strong>Adriana Brînzea</strong><span class="tile__meta">1.7K followers · running &amp; wellness</span></figcaption></figure></li>
+      <li class="tile" data-cat="lifestyle"><figure><div class="tile__img"><img src="assets/creators/jasmine-iulia.jpg" alt="Jasmine Iulia" loading="lazy" width="640" height="852"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/jasmine-iulia.jpg" alt="" loading="lazy" width="640" height="852"></span></div><figcaption><span class="tile__n">01</span><strong>Jasmine Iulia</strong><span class="tile__meta">6.7K followers · acting &amp; storytelling</span></figcaption></figure></li>
+      <li class="tile" data-cat="ads"><figure><div class="tile__img"><img src="assets/creators/alecsandra.jpg" alt="Alecsandra" loading="lazy" width="640" height="854"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/alecsandra.jpg" alt="" loading="lazy" width="640" height="854"></span></div><figcaption><span class="tile__n">02</span><strong>Alecsandra</strong><span class="tile__meta">2.8K followers · e-commerce ads</span></figcaption></figure></li>
+      <li class="tile" data-cat="lifestyle"><figure><div class="tile__img"><img src="assets/creators/roberta.jpg" alt="Roberta" loading="lazy" width="640" height="853"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/roberta.jpg" alt="" loading="lazy" width="640" height="853"></span></div><figcaption><span class="tile__n">03</span><strong>Roberta</strong><span class="tile__meta">2.8K followers · voice &amp; lifestyle</span></figcaption></figure></li>
+      <li class="tile" data-cat="fitness"><figure><div class="tile__img"><img src="assets/creators/alexandra.jpg" alt="Alexandra" loading="lazy" width="640" height="854"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/alexandra.jpg" alt="" loading="lazy" width="640" height="854"></span></div><figcaption><span class="tile__n">04</span><strong>Alexandra</strong><span class="tile__meta">1.9K followers · personal trainer</span></figcaption></figure></li>
+      <li class="tile" data-cat="lifestyle"><figure><div class="tile__img"><img src="assets/creators/eva-szakal.jpg" alt="Eva Szakal" loading="lazy" width="640" height="854"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/eva-szakal.jpg" alt="" loading="lazy" width="640" height="854"></span></div><figcaption><span class="tile__n">05</span><strong>Eva Szakal</strong><span class="tile__meta">10K followers · comedy &amp; sketches</span></figcaption></figure></li>
+      <li class="tile" data-cat="music"><figure><div class="tile__img"><img src="assets/creators/jurju.jpg" alt="Jurju" loading="lazy" width="640" height="853"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/jurju.jpg" alt="" loading="lazy" width="640" height="853"></span></div><figcaption><span class="tile__n">06</span><strong>Jurju</strong><span class="tile__meta">1.8K followers · music, festivals, vinyl</span></figcaption></figure></li>
+      <li class="tile" data-cat="fitness"><figure><div class="tile__img"><img src="assets/creators/paul-boit.jpg" alt="Paul Boiț" loading="lazy" width="640" height="853"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/paul-boit.jpg" alt="" loading="lazy" width="640" height="853"></span></div><figcaption><span class="tile__n">07</span><strong>Paul Boiț</strong><span class="tile__meta">1.7K followers · gym POVs &amp; memes</span></figcaption></figure></li>
+      <li class="tile" data-cat="fitness"><figure><div class="tile__img"><img src="assets/creators/adriana-brinzea.jpg" alt="Adriana Brînzea" loading="lazy" width="640" height="853"><span class="tile__ghost" aria-hidden="true"><img src="assets/creators/adriana-brinzea.jpg" alt="" loading="lazy" width="640" height="853"></span></div><figcaption><span class="tile__n">08</span><strong>Adriana Brînzea</strong><span class="tile__meta">1.7K followers · running &amp; wellness</span></figcaption></figure></li>
     </ul>
 
     <div class="roster__cta">
@@ -405,6 +408,6 @@
   </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=6f72c46c"></script>
 </body>
 </html>

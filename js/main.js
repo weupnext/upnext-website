@@ -95,8 +95,13 @@
       } else if (v.src) { v.pause(); }
     });
   }
-  syncPanels();
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(syncPanels, 200); });
+  // Start the hero footage after the page has loaded, so the poster frame is what shows first (faster first paint on mobile).
+  var panelsOn = false;
+  function startPanels() { if (panelsOn) return; panelsOn = true; syncPanels(); }
+  if (document.readyState === 'complete') setTimeout(startPanels, 1200);
+  else window.addEventListener('load', function () { setTimeout(startPanels, 1200); });
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, startPanels, { once: true, passive: true }); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (panelsOn) syncPanels(); }, 200); });
 
   // Work reels: previews load and play only while on screen
   var reelVids = doc.querySelectorAll('.reel__vid');
