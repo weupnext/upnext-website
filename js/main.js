@@ -9,7 +9,7 @@
 
   // Remove the opener from the DOM after it plays
   var intro = doc.querySelector('.intro');
-  if (intro) setTimeout(function () { intro.remove(); }, reduce ? 0 : 1900);
+  if (intro) setTimeout(function () { intro.remove(); }, reduce ? 0 : 1300);
 
   // Solid nav after scrolling past the top
   var nav = doc.querySelector('.nav');

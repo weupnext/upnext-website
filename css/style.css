@@ -93,8 +93,8 @@ h1, h2, h3, p, figure { margin: 0; }
 .link { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 
 /* ---------- Intro (brandbook p.14 motion direction, ~1.5 s) ---------- */
-.intro { position: fixed; inset: 0; z-index: 90; background: var(--black); display: grid; place-items: center; animation: introOut .5s ease 1.3s forwards; }
-.intro__smear { position: absolute; inset: 0; background: url("../assets/textures/smear1.jpg") center/cover; opacity: 0; animation: introFlash .5s steps(2) .75s forwards; }
+.intro { position: fixed; inset: 0; z-index: 90; background: var(--black); display: grid; place-items: center; animation: introOut .4s ease .8s forwards; }
+.intro__smear { position: absolute; inset: 0; background: url("../assets/textures/smear1.jpg") center/cover; opacity: 0; animation: introFlash .4s steps(2) .45s forwards; }
 .intro__mark { position: relative; width: 96px; opacity: 0; transform: scale(.92); animation: introMark .6s ease .1s forwards; }
 @keyframes introMark { to { opacity: 1; transform: none; } }
 @keyframes introFlash { 50% { opacity: 1; } 100% { opacity: 0; } }
@@ -144,11 +144,11 @@ body.menu-open .nav__links, body.menu-open .nav .btn { visibility: hidden; }
 .hero__title .line { --tc: 255,255,255; position: relative; display: block; white-space: nowrap; will-change: transform, text-shadow;
   text-shadow: calc(var(--d) * 8px) 0 6px rgba(var(--tc), .16), calc(var(--d) * 20px) 0 14px rgba(var(--tc), .08), calc(var(--d) * 36px) 0 22px rgba(var(--tc), .04);
   animation: lineIn 1.3s cubic-bezier(.16, .84, .24, 1) both, nudge 7s steps(1, end) infinite;
-  animation-delay: calc(1.4s + var(--i) * .16s), calc(3.4s + var(--i) * 2.1s); }
+  animation-delay: calc(.9s + var(--i) * .16s), calc(3s + var(--i) * 2.1s); }
 @keyframes nudge { 0%, 90%, 94.5%, 100% { transform: none; } 90.5% { transform: translateX(2px); } 92% { transform: translateX(-2px); } }
 .hero__title .line--accent { --tc: 163,23,48; }
 @keyframes lineIn {
-  from { opacity: 0; transform: translateX(calc(var(--d) * -140px)) skewX(calc(var(--d) * -8deg));
+  from { opacity: .01; transform: translateX(calc(var(--d) * -140px)) skewX(calc(var(--d) * -8deg));
     text-shadow: calc(var(--d) * -40px) 0 16px rgba(var(--tc), .55), calc(var(--d) * -90px) 0 30px rgba(var(--tc), .32), calc(var(--d) * -150px) 0 44px rgba(var(--tc), .16); }
   60% { opacity: 1; }
   to { opacity: 1; transform: none;
