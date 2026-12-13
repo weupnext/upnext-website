@@ -38,6 +38,17 @@
   status = 200
   force = true
 
+[[redirects]]
+  from = "/multumim"
+  to = "/multumim.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/en/thank-you"
+  to = "/en/thank-you.html"
+  status = 200
+  force = true
+
 # Old file-style URLs → clean URLs
 [[redirects]]
   from = "/en.html"

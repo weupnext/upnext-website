@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google tag (Google Ads) + Consent Mode v2: nothing loads or is stored until the visitor accepts the cookie banner (js/consent.js) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+gtag('js', new Date());
+window.upnLoadTag = function () { if (window.upnTagLoaded) return; window.upnTagLoaded = true; var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WLXHKSTC'; document.head.appendChild(s); };
+try { if (localStorage.getItem('upn-consent') === 'granted') { gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); window.upnLoadTag(); } } catch (e) {}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy &amp; cookies — UPNEXT / AGENCY</title>
@@ -8,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=92086eb7">
+<link rel="stylesheet" href="css/style.css?v=3ca19223">
 <style>
   .legal { max-width: 760px; margin: 0 auto; padding: 120px var(--pad) 96px; }
   .legal h1 { font-size: clamp(36px, 6vw, 64px); line-height: .95; font-weight: 900; text-transform: uppercase; margin-bottom: 12px; }
@@ -59,7 +68,8 @@
   <p>We do not sell personal data. We share it only with the providers that help us run the business (email, hosting) and, with your agreement, with the brands or creators involved in a campaign.</p>
 
   <h2>Cookies and third parties</h2>
-  <p>This website does not set advertising or analytics cookies. Fonts are loaded from Google Fonts, which means your browser connects to Google’s servers and shares your IP address with Google. Videos and images are served from our own hosting.</p>
+  <p>We use the Google tag (Google Ads) to measure which ads lead to enquiries. It only loads and sets advertising cookies (e.g. <code>_gcl_au</code>) after you click “Accept” in the cookie banner; if you decline, it does not load at all. You can change your choice at any time from the “Cookie settings” link in the page footer. Google processes this data under its own privacy policy (policies.google.com/privacy). Your choice is stored only in your browser (localStorage).</p>
+  <p>Fonts are loaded from Google Fonts, which means your browser connects to Google’s servers and shares your IP address with Google. Videos and images are served from our own hosting.</p>
 
   <h2>Your rights</h2>
   <p>You can ask for access to your data, correction, deletion, restriction, portability, or object to processing, by writing to <a href="mailto:office@weupnext.ro">office@weupnext.ro</a>. You can also complain to the Romanian data protection authority, ANSPDCP (<a href="https://www.dataprotection.ro">dataprotection.ro</a>).</p>
@@ -67,8 +77,9 @@
 <footer class="footer">
   <div class="wrap footer__grid">
     <img class="footer__logo" src="assets/logo/upn_PRIMARY_White_COLOR.svg" alt="UPNEXT Agency" width="280">
-    <p class="footer__legal">UPNEXT is a brand of MERAKI DIGITAL AGENCY S.R.L. · CUI 46481476 · Reg. Com. J2022002042053 · Salonta, Bihor, Romania · <a href="/en">Back to site</a> · <a href="/confidentialitate" lang="ro">Română</a></p>
+    <p class="footer__legal">UPNEXT is a brand of MERAKI DIGITAL AGENCY S.R.L. · CUI 46481476 · Reg. Com. J2022002042053 · Salonta, Bihor, Romania · <a href="/en">Back to site</a> · <a href="/confidentialitate" lang="ro">Română</a> · <a href="#" data-consent-open>Cookie settings</a></p>
   </div>
 </footer>
+<script src="/js/consent.js?v=3ca19223" defer></script>
 </body>
 </html>

@@ -467,3 +467,11 @@ body.menu-open .nav__links, body.menu-open .nav .btn { visibility: hidden; }
 @media (max-width: 560px) {
   .bcard__img, .blog__list--3 .bcard__img { aspect-ratio: 4/5; }
 }
+
+/* Cookie banner (js/consent.js) */
+.consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1000; max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 18px 20px; background: #0b0b0b; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.consent__text { flex: 1 1 320px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.consent__text a { color: var(--white); }
+.consent__actions { display: flex; gap: 10px; flex: 0 0 auto; }
+.consent .btn { min-height: 42px; padding: 0 20px; font-size: 13px; }
+.footer__legal [data-consent-open], .legal-cookie-link { cursor: pointer; }

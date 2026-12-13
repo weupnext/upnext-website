@@ -77,7 +77,15 @@
       var btn = form.querySelector('button[type=submit]');
       btn.disabled = true; status.textContent = T.sending;
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(d).toString() })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); status.textContent = isJoin ? T.sentJoin : T.sent; })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          form.reset(); status.textContent = isJoin ? T.sentJoin : T.sent;
+          // Brand briefs go to a thank-you page: Google Ads counts a lead when that page loads.
+          if (!isJoin) {
+            if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_name: form.getAttribute('name') });
+            setTimeout(function () { window.location.href = RO ? '/multumim' : '/en/thank-you'; }, 300);
+          }
+        })
         .catch(function () { mailFallback(d); })
         .then(function () { btn.disabled = false; });
     });

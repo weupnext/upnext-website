@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="ro">
 <head>
+<!-- Google tag (Google Ads) + Consent Mode v2: nothing loads or is stored until the visitor accepts the cookie banner (js/consent.js) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+gtag('js', new Date());
+window.upnLoadTag = function () { if (window.upnTagLoaded) return; window.upnTagLoaded = true; var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WLXHKSTC'; document.head.appendChild(s); };
+try { if (localStorage.getItem('upn-consent') === 'granted') { gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); window.upnLoadTag(); } } catch (e) {}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Confidențialitate și cookies — UPNEXT / AGENCY</title>
@@ -8,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=92086eb7">
+<link rel="stylesheet" href="css/style.css?v=3ca19223">
 <style>
   .legal { max-width: 760px; margin: 0 auto; padding: 120px var(--pad) 96px; }
   .legal h1 { font-size: clamp(36px, 6vw, 64px); line-height: .95; font-weight: 900; text-transform: uppercase; margin-bottom: 12px; }
@@ -59,7 +68,8 @@
   <p>Nu vindem date personale. Le împărtășim doar cu furnizorii care ne ajută să funcționăm (email, găzduire) și, cu acordul tău, cu brandurile sau creatorii implicați într-o campanie.</p>
 
   <h2>Cookies și terți</h2>
-  <p>Site-ul nu folosește cookies de publicitate sau de analiză. Fonturile sunt încărcate din Google Fonts, așa că browserul tău se conectează la serverele Google și le transmite adresa ta IP. Clipurile și imaginile sunt servite de pe găzduirea noastră.</p>
+  <p>Folosim eticheta Google (Google Ads) ca să măsurăm ce reclame aduc cereri de ofertă. Ea se încarcă și pune cookies de publicitate (de ex. <code>_gcl_au</code>) doar după ce apeși „Accept” în bannerul de cookies; dacă refuzi, nu se încarcă deloc. Îți poți schimba alegerea oricând din linkul „Setări cookies” din subsolul paginii. Google prelucrează aceste date conform politicii sale de confidențialitate (policies.google.com/privacy). Alegerea ta o păstrăm doar în browserul tău (localStorage).</p>
+  <p>Fonturile sunt încărcate din Google Fonts, așa că browserul tău se conectează la serverele Google și le transmite adresa ta IP. Clipurile și imaginile sunt servite de pe găzduirea noastră.</p>
 
   <h2>Drepturile tale</h2>
   <p>Ne poți cere acces la datele tale, rectificarea, ștergerea sau restricționarea lor, portabilitatea lor ori te poți opune prelucrării, scriindu-ne la <a href="mailto:office@weupnext.ro">office@weupnext.ro</a>. Poți depune și o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro">dataprotection.ro</a>).</p>
@@ -67,8 +77,9 @@
 <footer class="footer">
   <div class="wrap footer__grid">
     <img class="footer__logo" src="assets/logo/upn_PRIMARY_White_COLOR.svg" alt="UPNEXT Agency" width="280">
-    <p class="footer__legal">UPNEXT este un brand al MERAKI DIGITAL AGENCY S.R.L. · CUI 46481476 · Reg. Com. J2022002042053 · Salonta, Bihor, România · <a href="/">Înapoi la site</a> · <a href="/privacy" lang="en">English</a></p>
+    <p class="footer__legal">UPNEXT este un brand al MERAKI DIGITAL AGENCY S.R.L. · CUI 46481476 · Reg. Com. J2022002042053 · Salonta, Bihor, România · <a href="/">Înapoi la site</a> · <a href="/privacy" lang="en">English</a> · <a href="#" data-consent-open>Setări cookies</a></p>
   </div>
 </footer>
+<script src="/js/consent.js?v=3ca19223" defer></script>
 </body>
 </html>

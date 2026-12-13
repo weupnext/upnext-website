@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google tag (Google Ads) + Consent Mode v2: nothing loads or is stored until the visitor accepts the cookie banner (js/consent.js) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+gtag('js', new Date());
+window.upnLoadTag = function () { if (window.upnTagLoaded) return; window.upnTagLoaded = true; var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WLXHKSTC'; document.head.appendChild(s); };
+try { if (localStorage.getItem('upn-consent') === 'granted') { gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); window.upnLoadTag(); } } catch (e) {}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UPNEXT | Influencer Marketing & UGC Agency in Romania</title>
@@ -29,7 +38,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/video/upnext-bg-vertical-poster.jpg" media="(max-aspect-ratio: 17/20)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/video/panel-1.jpg" media="(min-aspect-ratio: 17/20)" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=92086eb7">
+<link rel="stylesheet" href="css/style.css?v=3ca19223">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does UPNEXT do?", "acceptedAnswer": {"@type": "Answer", "text": "We are an influencer marketing, UGC and creative agency based in Oradea, Romania. We find the right creators for your brand, make the content, run the campaign and show you the results."}}, {"@type": "Question", "name": "What kind of creators do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly creators who are just starting out, on Instagram and TikTok, who keep their own style. We pick them by audience and style, not just by follower count."}}, {"@type": "Question", "name": "What is UGC content?", "acceptedAnswer": {"@type": "Answer", "text": "UGC (user-generated content) means videos filmed by real people, not by a studio. It looks natural, which is why it works well in ads and on social media. We make it vertical, with a strong hook in the first seconds."}}, {"@type": "Question", "name": "How much does an influencer marketing campaign cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how many creators you want, which formats and how long the campaign runs. Send us a brief with what you want to achieve and we will come back with a proposal."}}, {"@type": "Question", "name": "Which brands have you worked with?", "acceptedAnswer": {"@type": "Answer", "text": "Among others, Izvorul Minunilor, Frutti Fresh, CSM Oradea, Revigo, La Vie, Waves Festival and Vitality Lab. You can see some of the campaigns above, under Work."}}, {"@type": "Question", "name": "How do you measure results?", "acceptedAnswer": {"@type": "Answer", "text": "We agree from day one what success means for you. At the end you get a clear report: what worked, what did not and what we take forward."}}, {"@type": "Question", "name": "I am a creator. How do I join UPNEXT?", "acceptedAnswer": {"@type": "Answer", "text": "Fill in the form on the Join UPNEXT page. We will look at your profile and get in touch if it is a fit."}}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -404,10 +413,11 @@
       <a href="#services">Services</a><a href="#creators">Creators</a><a href="#process">Process</a><a href="#contact">Contact</a><a href="/en/join">Join UPNEXT</a>
     </nav>
     <p class="label footer__copy">UPNEXT / AGENCY · EST. 2022 · © <span id="year">2026</span> · Creators. Brands. What comes next.</p>
-    <p class="footer__legal"><a href="/privacy">Privacy &amp; company details</a></p>
+    <p class="footer__legal"><a href="/privacy">Privacy &amp; company details</a> · <a href="#" data-consent-open>Cookie settings</a></p>
   </div>
 </footer>
 
-<script src="js/main.js?v=92086eb7"></script>
+<script src="js/main.js?v=3ca19223"></script>
+<script src="/js/consent.js?v=3ca19223" defer></script>
 </body>
 </html>
